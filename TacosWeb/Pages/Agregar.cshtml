@@ -1,0 +1,57 @@
+﻿@page
+@model TacosWeb.Pages.AgregarModel
+@{
+    ViewData["Title"] = "Agregar Taco";
+}
+
+<h1 class="display-5 text-center mb-4">🌮 Agregar un Taco</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="post" class="w-50 mx-auto border p-4 rounded shadow-sm">
+    <div class="form-group mb-3">
+        <label class="form-label">Nombre</label>
+        <input asp-for="Input.customerName" class="form-control" placeholder="Ej: tripa, suadero..." required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Cantidad</label>
+        <input asp-for="Input.quantity" type="number" class="form-control" required />
+    </div>
+    <div class="form-group mb-3">
+        <label class="form-label">Sabor</label>
+        <select asp-for="Input.flavorId" class="form-select" required>
+            <option value="" disabled selected>Seleccione un sabor</option>
+            @foreach (var flavor in Model.Flavors)
+            {
+                <option value="@flavor.Id">@flavor.Name</option>
+            }
+        </select>
+    </div>
+    
+
+    <button type="submit" class="btn btn-primary w-100">Enviar Taco</button>
+</form>
+
+@if (Model.OrderCreated != null)
+{
+    <div class="card mt-4 w-50 mx-auto shadow">
+        <div class="card-body">
+            <h5 class="card-title">Taco creado exitosamente 🎉</h5>
+            <ul>
+                <li><strong>ID:</strong> @Model.OrderCreated.Id</li>
+                <li><strong>Nombre:</strong> @Model.OrderCreated.CustomerName</li>
+                <li><strong>Fecha:</strong> @Model.OrderCreated.OrderDate.ToString("g")</li>
+                <li><strong>Cantidad:</strong> @Model.OrderCreated.quantity</li>
+                <li><strong>Sabor:</strong> @(Model.Flavors?.FirstOrDefault(flavor => flavor.Id == Model.OrderCreated.flavorId)?.Name)y</li>
+            </ul>
+        </div>
+    </div>
+}

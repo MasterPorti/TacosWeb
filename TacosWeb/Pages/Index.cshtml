@@ -1,0 +1,49 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Tacos Web";
+}
+
+<div class="text-center">
+    @if (Model.Orders is null || !Model.Orders.Any())
+    {
+        <p>No hay tacos para mostrar</p>
+    }
+    else
+    {
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cantidad</th>
+                    <th>Sabor</th>
+                    <th>Fecha de creación</th>
+                    <th>Editar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr>
+                        <td>@order.CustomerName</td>
+
+                        <td>@order.quantity</td>
+
+                        <td>@(Model.Flavors?.FirstOrDefault(flavor => flavor.Id == order.flavorId)?.Name)</td>
+                        <td>@order.OrderDate.ToString("g")</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" href="/taco?id=@(order.Id)">Editar</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@order.Id" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('¿Estás seguro de que quieres borrar esta orden?');">
+                                    Borrar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>

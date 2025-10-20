@@ -1,0 +1,38 @@
+﻿@page
+@model TacosWeb.Pages.TacoModel
+@{
+    ViewData["Title"] = "Detalle del Taco";
+}
+
+<h1 class="text-center">🌮 Detalle del Taco</h1>
+
+@if (Model.Order == null)
+{
+    <p class="text-center text-danger">No se encontró el taco 😢</p>
+}
+else
+{
+    <table class="table table-bordered w-50 mx-auto mt-4">
+
+        <tr>
+            <th>Nombre</th>
+            <td>@Model.Order.CustomerName</td>
+        </tr>
+        <tr>
+            <th>Cantidad</th>
+            <td>@Model.Order.quantity</td>
+        </tr>
+        <tr>
+            <th>Sabor</th>
+            <td>@(Model.Flavor != null ? Model.Flavor.Name : "Sabor no encontrado")</td>
+        </tr>
+        <tr>
+            <th>Fecha de Creación</th>
+            <td>@Model.Order.OrderDate.ToString("g")</td>
+        </tr>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-primary">Volver ⬅️</a>
+    </div>
+}
